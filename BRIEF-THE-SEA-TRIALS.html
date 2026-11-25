@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>THE SEA TRIALS · Amenti Technical Brief</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Special+Elite&family=Rajdhani:wght@200;300;400;600;700&display=swap" rel="stylesheet">
+<!--
+  ============================================================================
+   THE SEA TRIALS  ·  24 November 2026
+   ----------------------------------------------------------------------------
+   Treasure Chess (game01.html) run end to end before it is shared: six faults
+   found and fixed, four left open.
+
+   NOT A MANUAL. Correct about the day it describes.
+  ============================================================================
+-->
+<style>
+:root{
+  --gold:#d4a017;--gold-b:#f5c542;--gold-d:#a87c14;
+  --neon:#00ffe0;--term:#57c98a;--violet:#c4a5ff;--tblue:#57b6ff;
+  --amber:#fbbf24;--red:#f87171;
+  --ink:#08090e;--granite:#11131c;--slate:#232838;--wire:#343b52;
+  --text:#c8ccdc;--dim:#8f95ab;
+  --mono:'Share Tech Mono',monospace;--body:'Rajdhani',sans-serif;
+  --disp:'Amenti Display','Special Elite',cursive;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--text);font-family:var(--body);font-weight:300;
+  font-size:18px;line-height:1.68;padding:0 0 100px;
+  background-image:radial-gradient(ellipse at 50% -8%,rgba(196,165,255,.09),transparent 60%)}
+main{max-width:940px;margin:0 auto;padding:30px 30px 0}
+
+.stamp{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 18px;
+  padding:0 2px 12px;border-bottom:1px solid var(--slate);
+  font-family:var(--disp);font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.stamp .doc{color:var(--gold)}.stamp .live{color:var(--violet)}
+
+header{padding:38px 0 6px}
+.eyebrow{font-family:var(--disp);font-size:15px;letter-spacing:.26em;text-transform:uppercase;color:var(--violet);margin:0 0 14px}
+h1{font-family:var(--disp);font-weight:700;font-size:clamp(36px,7vw,66px);color:var(--gold-b);line-height:1;margin:0;
+  text-shadow:0 0 34px rgba(245,197,66,.22)}
+h1 .the{display:block;font-size:.24em;letter-spacing:.34em;color:var(--gold);opacity:.85;text-shadow:none;margin-bottom:.06em}
+.tag{font-family:var(--disp);font-weight:500;font-size:clamp(16px,2.1vw,21px);color:#e6e9f2;letter-spacing:.16em;text-transform:uppercase;margin:14px 0 0}
+.rule{width:170px;height:1px;margin:22px 0 26px;background:linear-gradient(90deg,var(--violet),transparent)}
+
+h2{font-family:var(--disp);font-weight:600;font-size:clamp(23px,3vw,32px);letter-spacing:.05em;color:var(--gold);
+  margin:52px 0 14px;padding-bottom:10px;border-bottom:1px solid var(--slate)}
+h3{font-family:var(--disp);font-weight:500;font-size:clamp(18px,2.2vw,23px);color:#e6e9f2;letter-spacing:.04em;margin:32px 0 10px}
+p{max-width:82ch;margin:13px 0}
+em{color:var(--gold-b);font-style:italic}
+b,strong{color:#e6e9f2;font-weight:600}
+code{font-family:var(--mono);font-size:15px;color:var(--neon);background:rgba(0,255,224,.07);padding:1px 6px;border-radius:3px}
+
+table{width:100%;border-collapse:collapse;margin:20px 0;border:1px solid var(--slate)}
+th{font-family:var(--disp);font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);
+  text-align:left;padding:11px 13px;background:#0d0f17;border-bottom:1px solid var(--slate)}
+td{padding:11px 13px;font-size:16.5px;border-bottom:1px solid #171d29;vertical-align:top}
+tr:last-child td{border-bottom:none}
+td.g{font-family:var(--mono);font-size:14px;color:var(--gold-b);white-space:nowrap}
+td.m{font-family:var(--mono);font-size:13.5px;color:var(--dim)}
+td.ok{color:var(--term)}td.bad{color:var(--red)}
+
+.law{font-family:var(--disp);font-weight:500;font-size:clamp(16px,2.1vw,21px);letter-spacing:.05em;line-height:1.85;
+  text-align:center;color:var(--gold-b);border:1px solid rgba(245,197,66,.30);border-radius:6px;
+  background:rgba(245,197,66,.05);padding:20px 24px;margin:32px 0}
+.law.red{color:var(--red);border-color:rgba(248,113,113,.30);background:rgba(248,113,113,.05)}
+.law.violet{color:var(--violet);border-color:rgba(196,165,255,.30);background:rgba(196,165,255,.05)}
+
+blockquote{margin:20px 0;padding:4px 0 4px 20px;border-left:2px solid var(--violet);
+  font-size:19px;color:#d6d2c4}
+blockquote.q{border-left-color:var(--gold-d)}
+
+pre{background:#0a0c12;border:1px solid var(--slate);border-radius:8px;padding:16px 18px;
+  overflow-x:auto;font-family:var(--mono);font-size:14px;line-height:1.75;color:#b9c4dc}
+
+.ship{border:1px solid var(--wire);border-left:3px solid var(--violet);border-radius:0 8px 8px 0;
+  background:#0c0e15;padding:16px 20px;margin:18px 0}
+.ship.warn{border-left-color:var(--amber)}
+.ship.bad{border-left-color:var(--red)}
+.ship .k{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--violet)}
+.ship.warn .k{color:var(--amber)} .ship.bad .k{color:var(--red)}
+.ship .v{margin-top:7px}
+
+.foot{font-family:var(--disp);font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);
+  text-align:center;line-height:2;border-top:1px solid var(--slate);margin-top:56px;padding-top:24px}
+@media(max-width:640px){main{padding:22px 16px 0}body{font-size:17px}table{display:block;overflow-x:auto}}
+</style>
+</head>
+<body>
+<main>
+
+<div class="stamp">
+  <div><span class="doc">Technical Brief</span> · Ingram Manor LLC</div>
+  <div><span class="live">24 November 2026</span> · game01.html · before it is shared</div>
+</div>
+
+<header>
+  <p class="eyebrow">Treasure Chess, before the link goes out</p>
+  <h1><span class="the">The</span>Sea Trials</h1>
+  <p class="tag">Six faults found, six fixed, and what was left alone</p>
+  <div class="rule"></div>
+
+  <p>Treasure Chess had not been worked on for months. Before anyone outside the
+  project is sent the link, the game was run as a player would run it. It was
+  loaded in a test browser, played to checkmate, played against the AI for
+  eighty plies, played through a full game of checkers, and taken through all
+  eleven views. Every console error and every screen was kept.</p>
+
+  <p>The rules engine came through clean. Most of what failed was the
+  presentation layer around it, and one of those failures was serious: <b>the
+  first capture in a game could freeze the board for good.</b></p>
+</header>
+
+<h2>I · How it was tested</h2>
+
+<p>The page was served locally, with three.js r160 supplied from a local copy
+in place of the CDN. A test-only copy of <code>game01.html</code> had a small
+hook added at the end of the main module, exposing the same calls a click
+makes: <code>attemptMoveWithCaptures</code>, then <code>renderPieces</code>,
+<code>refreshHUD</code> and <code>maybeTriggerAIMove</code>. The file in the
+repository was not given that hook.</p>
+
+<p>Two measurements were taken for every scenario. The first was the console:
+errors, warnings, failed requests. The second was <b>frames actually
+rendered</b>, read from <code>renderer.info.render.frame</code> over a few
+seconds. The second one is what found the worst fault. The console reported it
+once and then went quiet for good.</p>
+
+<h3>The rules engine was checked against known counts</h3>
+
+<p>The chess closure was lifted out and run under Node against perft, the
+standard count of every legal move sequence to a given depth. A wrong castling
+right, a missed en passant or a pinned piece that moves all show up as a wrong
+number.</p>
+
+<table>
+  <tr><th>Position</th><th>Depth</th><th>Expected</th><th>game01</th></tr>
+  <tr><td>Opening position</td><td class="m">4 plies</td><td class="g">197,281</td><td class="ok">197,281</td></tr>
+  <tr><td>Kiwipete (castling, pins, en passant)</td><td class="m">3 plies</td><td class="g">97,862</td><td class="ok">97,862</td></tr>
+  <tr><td>Position 3 (checks, en passant along a rank)</td><td class="m">4 plies</td><td class="g">43,238</td><td class="ok">43,238</td></tr>
+</table>
+
+<p>Every count matched. Whatever a player sees going wrong in this game, the
+rules are not the cause.</p>
+
+<h2>II · The six</h2>
+
+<h3>1 · The first sky-burst froze the board</h3>
+
+<div class="ship bad">
+  <div class="k">Symptom</div>
+  <div class="v">Shortly after a capture, the 3D scene stopped moving. The
+  roster names, news flashes and buttons all kept updating, so the game looked
+  alive while the board was dead. Measured at <b>0 frames in 3 seconds</b>,
+  against 14 every 2 seconds before the capture.</div>
+</div>
+
+<p>A capture can shatter the matching constellation in the sky, and
+<code>spawnSupernova</code> adds a burst made of two sprites: a flash that
+lives 1.8 seconds and a ring that lives 2.5. <code>updateSupernovaBursts</code>
+sets each sprite to <code>null</code> when its time is up. Then on the next
+frame it reaches <code>b.flash.parent</code> again, on a flash that is already
+gone.</p>
+
+<p>That throw lands in <code>animate()</code>'s catch, which logs <b>once</b>
+(<code>_animErrLogged</code>) and skips the rest of the frame. The skipped part
+includes <code>renderer.render</code>. Because the throw also comes before the
+line that removes a finished burst, the burst is never cleared. Every later
+frame throws in the same place, and the canvas never redraws.</p>
+
+<div class="law red">THE CATCH MEANT TO KEEP THE LOOP ALIVE<br>
+KEPT IT RUNNING AND KEPT IT FROM DRAWING.</div>
+
+<p><b>Fix.</b> Both the flash and the ring are checked for <code>null</code>
+before they are touched or removed. Four conditions changed. Nothing else in
+the function moved.</p>
+
+<h3>2 · Checkmate was never announced, and bounties were never paid</h3>
+
+<div class="ship bad">
+  <div class="k">Symptom</div>
+  <div class="v">Scholar's mate produced no "delivers checkmate" news flash. In
+  Money Mode, no bounty payout ever reached either bank.</div>
+</div>
+
+<p>Both blocks sit in <code>_attemptMoveWithCapturesCore</code> and test
+<code>typeof status !== 'undefined' &amp;&amp; status === 'checkmate'</code>.
+The rules engine's <code>status</code> and <code>turn</code> are declared with
+<code>let</code> inside the <code>ChessRules</code> closure, so they cannot be
+seen from there. The name <code>status</code> therefore resolves to
+<code>window.status</code>, a browser global that has always been an empty
+string. The <code>typeof</code> guard passes, the comparison fails, and both
+blocks are dead code that looks live.</p>
+
+<p><b>Fix.</b> Status and turn are read once through the facade, with
+<code>getGameStatus()</code> and <code>getCurrentTurn()</code>, into
+<code>_endStatus</code> and <code>_endTurn</code>. Both blocks use those. A
+search confirmed neither name existed before. <b>Verified:</b> the console
+logged <code>[BOUNTY] payout w: 5000</code>, and the checkmate flash appeared
+naming the mating figure.</p>
+
+<h3>3 · The game-over message was printed under the back button</h3>
+
+<div class="ship warn">
+  <div class="k">Symptom</div>
+  <div class="v">At checkmate the center of the screen still read <b>Black
+  Move</b>. The words "Checkmate — White wins" were drawn in the top-left
+  corner, behind the <code>← AMENTI</code> button, where nobody could read
+  them. "Check!" and the checkers win messages ended up in the same place.</div>
+</div>
+
+<p><b>Fix.</b> The status line is now fixed and centered directly under the
+turn line. When a game ends, the turn line reads <b>Game Over</b> instead of
+naming whose move it is.</p>
+
+<h3>4 · Developer tuning panels were on screen at first load</h3>
+
+<div class="ship warn">
+  <div class="k">Symptom</div>
+  <div class="v">The "Canal water" slider box (hue, opacity, ripple) shows in
+  views 11, 12 and 13. View 12 is the default, so it was the first thing a
+  visitor saw. View 14 had a second, larger panel of sliders.</div>
+</div>
+
+<p><b>Fix.</b> Neither panel was removed. Both are now gated by
+<code>_DEV_TUNE</code>, which is true only when the URL carries
+<code>?tune</code>. Players never see them, and
+<code>game01.html?tune</code> brings them back for tuning.</p>
+
+<h3>5 · Five dark ovals were left behind on the water</h3>
+
+<div class="ship warn">
+  <div class="k">Symptom</div>
+  <div class="v">After the opening sail-in, the foreground of view 12 was
+  dominated by five large dark ellipses with nothing on them.</div>
+</div>
+
+<p>Every fleet ship is given a "per-ship water" ellipse so it reads as
+floating. The ellipse is a separate mesh, deliberately not parented to the ship
+because of how it is scaled. When the fleet sails in to the board, the ships
+move and the water stays where it started. A raycast from the screen confirmed
+the ovals were those <code>CircleGeometry</code> meshes.</p>
+
+<p><b>Fix.</b> Each ellipse copies its ship's x and z in
+<code>onBeforeRender</code>. Both sit in the same world group, so the
+coordinates match. Frustum culling is off for the ellipse, so it cannot be
+culled at its old position and then never move again.</p>
+
+<h3>6 · News flashes piled on top of one another</h3>
+
+<div class="ship warn">
+  <div class="k">Symptom</div>
+  <div class="v">Two captures in quick succession left two news cards stacked,
+  with the older one's edges showing around the newer. At checkmate in Money
+  Mode, the bounty toast sat behind the checkmate card.</div>
+</div>
+
+<p>Each flash lives five seconds, and a new one was simply added on top. The
+toast container sat at 96px, inside the card, which starts at 84px.</p>
+
+<p><b>Fix.</b> Both flash functions now tag their overlay
+<code>amenti-news-flash</code> and remove any earlier one before showing the
+next. The toast container moved to 232px, below the card.</p>
+
+<h2>III · The six at a glance</h2>
+
+<table>
+  <tr><th>#</th><th>Fault</th><th>Severity</th><th>Change</th></tr>
+  <tr><td class="g">1</td><td>Board freezes after a sky-burst</td><td class="bad">blocking</td><td>null guards in <code>updateSupernovaBursts</code></td></tr>
+  <tr><td class="g">2</td><td>Checkmate flash and bounty payout never fire</td><td class="bad">broken feature</td><td>read status through the facade</td></tr>
+  <tr><td class="g">3</td><td>Game-over text hidden</td><td>visible</td><td>status line centered; "Game Over"</td></tr>
+  <tr><td class="g">4</td><td>Tuning panels shown to players</td><td>visible</td><td>gated behind <code>?tune</code></td></tr>
+  <tr><td class="g">5</td><td>Ship water left behind</td><td>visible</td><td>water follows its ship</td></tr>
+  <tr><td class="g">6</td><td>Stacked news flashes</td><td>polish</td><td>one flash at a time; toasts lowered</td></tr>
+</table>
+
+<p>The change is 42 lines added and 13 removed, all in
+<code>game01.html</code>. Every removed line was read before handing back, per
+<code>BEFORE-YOU-EDIT.md</code> rule 3. Each one is a line that was replaced,
+and nothing the file calls was lost. After the fixes, the full pass was run
+again: chess against the AI, checkers played to a win, captures in the naval
+view, and every view. <b>No errors, and the board kept rendering
+throughout.</b></p>
+
+<h2>IV · What was found and left alone</h2>
+
+<table>
+  <tr><td class="g">phones</td><td>Not ready. In portrait, the bottom bar's buttons draw on top of each other and the board is off-screen. In landscape, the two roster lists cover most of the fleet. This is a layout pass, not a one-line fix.</td></tr>
+  <tr><td class="g">draws</td><td>Only checkmate and stalemate end a chess game. King against king plays on forever. The 50-move clock is tracked (<code>halfmoveClock</code>) but never checked, and there is no threefold repetition and no insufficient-material rule.</td></tr>
+  <tr><td class="g">the AI</td><td>The AI plays Black only, and there is no checkers AI (<code>maybeTriggerAIMove</code> returns early in checkers).</td></tr>
+  <tr><td class="g">load warning</td><td><code>rebuildRosterPanels</code> touches <code>cameraPolarLock</code> before its <code>let</code> line runs. The error is caught and logged as a warning, and it is harmless. It also shows that a <code>typeof</code> guard does not protect a name that is still in its temporal dead zone.</td></tr>
+</table>
+
+<h2>V · What the trials say</h2>
+
+<p>Two of the six share a shape that <code>BEFORE-YOU-EDIT.md</code> already
+names: <b>a layer that fails silently will be listed as working.</b> The render
+loop logged one error and then never mentioned it again. The checkmate block
+was guarded so carefully that it could never run, and nothing reported
+that.</p>
+
+<div class="law violet">COUNT THE FRAMES, NOT THE ERRORS.<br>
+A QUIET CONSOLE IS NOT A MOVING BOARD.</div>
+
+<p>Both were found by measuring what the player gets, rendered frames and money
+in the bank, rather than reading what the code says it does.</p>
+
+<p class="foot">
+  Amenti · Ingram Manor LLC<br>
+  A shop-floor account · 24 November 2026<br>
+  game01.html · Treasure Chess · six fixed, four open
+</p>
+
+</main>
+</body>
+</html>
