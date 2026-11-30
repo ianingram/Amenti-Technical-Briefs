@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Amenti Technical Briefs</title>
+<style>
+:root{--ink:#efe9da;--dim:#9a937f;--gold:#d4af37;--bg:#0c0a08}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Georgia,'Times New Roman',serif}
+.wrap{max-width:980px;margin:0 auto;padding:48px 24px 64px}
+h1{font:600 13px/1 ui-monospace,Menlo,monospace;letter-spacing:.42em;color:var(--gold);margin:0 0 10px}
+.big{font-size:34px;letter-spacing:.02em;margin:0 0 8px}
+.sub{color:var(--dim);font:11px/1.6 ui-monospace,Menlo,monospace;letter-spacing:.2em;margin-bottom:22px}
+#q{width:100%;box-sizing:border-box;background:#15120e;color:var(--ink);border:1px solid rgba(212,175,55,.35);padding:10px 12px;font:13px ui-monospace,Menlo,monospace;letter-spacing:.08em;margin-bottom:26px}
+h2{font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.34em;color:var(--gold);border-bottom:1px solid rgba(212,175,55,.3);padding-bottom:8px;margin:30px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
+a.b{display:block;padding:11px 13px;border:1px solid rgba(212,175,55,.16);background:rgba(255,255,255,.02);color:var(--ink);text-decoration:none}
+a.b:hover{border-color:var(--gold);background:rgba(212,175,55,.06)}
+a.b small{display:block;color:var(--dim);font:10px ui-monospace,Menlo,monospace;letter-spacing:.12em;margin-top:3px;word-break:break-all}
+.new{color:var(--gold);font:9px ui-monospace,Menlo,monospace;letter-spacing:.2em;margin-left:6px}
+.foot{margin-top:40px;color:var(--dim);font:10px ui-monospace,Menlo,monospace;letter-spacing:.18em}
+.foot a{color:var(--gold)}
+</style></head><body><div class="wrap">
+<h1>AMENTI.LIVE · AMENTI.AI</h1>
+<div class="big">The Technical Briefs</div>
+<div class="sub" id="count"></div>
+<input id="q" type="search" placeholder="FIND A BRIEF…" autocomplete="off">
+<h2>THE BRIEFS</h2><div class="grid" id="briefs"></div>
+<h2>WORKING PAPERS · RULINGS · FINDINGS</h2><div class="grid" id="papers"></div>
+<div class="foot">Ingram Manor LLC © 2026 · All Rights Reserved · <a href="BRIEFS.txt">every brief in one text file</a></div>
+</div>
+<script>
+/* The index. The list below was taken from the repo on 29 Nov 2026; on load it asks GitHub for the repo's
+   files and adds any brief written since (marked NEW), so the index keeps up without being edited. */
+var DATA = {"briefs": [["A-SYSTEM-NOT-A-BURDEN.html", "A System, Not a Burden"], ["AMENTI-BRIEF-THE-DOCKET.html", "THE DOCKET"], ["AMENTI-HOW-TO-USE-IT.html", "How to use Amenti · the hall and the ground"], ["AMENTI-SPEECH-DOCTRINE.html", "THE AMENTI SPEECH DOCTRINE · The Matrix of Speech"], ["Amenti-Investor-Prospectus.html", "Investment Memorandum"], ["Amenti_As_Above_So_Below.html", "AS ABOVE, SO BELOW"], ["Amenti_Ascension.html", "Amenti Ascension — Field Manual"], ["Amenti_Conversation_Matrix.html", "Conversation Matrix"], ["Amenti_Exchange_Economy_Design.html", "The Exchange — Economy Design"], ["Amenti_Field_Journal_II.html", "The Voice That Carries — Amenti Field Journal II"], ["Amenti_Field_Journal_III.html", "FIELD JOURNAL III"], ["Amenti_Fire_Insurance.html", "Fire Insurance & the Building of Amenti Studios"], ["Amenti_Foundation_Sovereignty.html", "Foundation & Sovereignty · The Three Gates"], ["Amenti_Latency_Rundown.html", "Latency Rundown"], ["Amenti_Probe_Corps.html", "The Probe Corps"], ["Amenti_Production_Workflow.html", "Production Workflow"], ["Amenti_ReadingRoom_Chat_VoicePath.html", "Reading-Room Chat Voice Path"], ["Amenti_Separation_of_Power.html", "The Separation of Power · Engineering Brief XII"], ["Amenti_Skin_Job.html", "SKIN JOB"], ["Amenti_Studios.html", "Amenti Studios — Audio Archiving & Multimedia Distribution"], ["Amenti_Style.html", "STYLE"], ["Amenti_Taking_Time.html", "Taking Time"], ["Amenti_The_Card.html", "THE CARD"], ["Amenti_The_Card_Bay.html", "THE CARD BAY"], ["Amenti_The_Demeter.html", "THE DEMETER"], ["Amenti_The_Equilibrium.html", "THE EQUILIBRIUM"], ["Amenti_The_Gates.html", "THE GATES"], ["Amenti_The_Ground_Standard.html", "THE GROUND STANDARD"], ["Amenti_The_Leif_Brief.html", "THE LEIF BRIEF"], ["Amenti_The_Likeness.html", "THE LIKENESS"], ["Amenti_The_MixMaster.html", "THE MIXMASTER"], ["Amenti_The_One_Roof.html", "THE ONE ROOF"], ["Amenti_The_Quiz_Surface.html", "THE QUIZ SURFACE"], ["Amenti_The_Quizzard.html", "THE QUIZZARD"], ["Amenti_The_Record.html", "THE RECORD"], ["Amenti_The_Road.html", "THE ROAD"], ["Amenti_The_Sacred_Frames.html", "THE SACRED FRAMES"], ["Amenti_The_Stack.html", "THE STACK"], ["Amenti_The_Triangle.html", "The Triangle: How the Voice Is Made"], ["Amenti_The_Two_Doors.html", "THE TWO DOORS"], ["Amenti_The_Voice_That_Carries.html", "The Voice That Carries"], ["Amenti_The_Voyage_of_the_Demeter.html", "TAKING CASTLE DRACULA · OCT 25"], ["Amenti_The_Weighing.html", "THE WEIGHING"], ["Amenti_Velvet_Resolver.html", "VELVET RESOLVER · The Migration of Souls"], ["Amenti_What_An_Hour_Costs.html", "What an Hour Costs"], ["BRIEF-THE-ARK.html", "THE ARK"], ["BRIEF-THE-INSTRUMENT-IS-NOT-EXEMPT.html", "THE INSTRUMENT IS NOT EXEMPT"], ["BRIEF-THE-LIVING-VOICE.html", "The Living Voice"], ["BRIEF-THE-SALVAGE.html", "THE SALVAGE"], ["BRIEF-THE-SEA-TRIALS.html", "THE SEA TRIALS"], ["BRIEF-THE-WATER-BETWEEN.html", "THE WATER BETWEEN"], ["FRAUD-OR-FICTION.html", "Fraud or Fiction"], ["FRONT-DESK-TRIAGE.html", "Front Desk Triage"], ["HIGH-PRIORITY-ACQUISITION.html", "High-Priority Acquisition"], ["Helix_Upgrade.html", "Alpha Helix Upgrade — Technical Record"], ["THE-CONSTELLATION.html", "The Constellation"], ["THE-PROMPT-BOOK.html", "THE PROMPT BOOK · Technical Brief · Amenti Studios"], ["THE-SKY-AS-A-SOURCE.html", "The Sky as a Source"], ["THE-WALL-CHARTED.html", "The Wall and the Prompt"], ["The Siege.html", "THE SIEGE OF AMENTI · Keys to the Blood"], ["The_Black_Hole.html", "The Black Hole"], ["WHAT-AN-ANSWER-COSTS.html", "What an Answer Costs"], ["WHAT-WOULD-X-DO.html", "What Would X Do"], ["quizzard.html", "THE QUIZZARD"], ["ships-manifest.html", "THE SHIP'S MANIFEST · The Flying Dutchman"], ["the-cannons.html", "THE CANNONS"], ["the-leif.html", "THE LEIF · Construction Document"], ["the-slipway.html", "THE SLIPWAY · Implementation Plan"]], "papers": [["ARCHITECTURE-THE-CONTRIBUTOR-SURFACE.md", "ARCHITECTURE: THE CONTRIBUTOR SURFACE"], ["BRIEF-A-PROXY-BECOMES-A-FOUNDATION.md", "BRIEF · A PROXY BECOMES A FOUNDATION"], ["BRIEF-ASCENSION-STAGE-2.md", "BRIEF: ASCENSION · STAGE 2"], ["BRIEF-ASK-AMENTI.md", "BRIEF · ASK AMENTI"], ["BRIEF-CORDOBA-A-TALE-OF-TWO-SPREADSHEETS.md", "BRIEF — CÓRDOBA: A TALE OF TWO SPREADSHEETS"], ["BRIEF-CORDOBA.md", "BRIEF — CÓRDOBA"], ["BRIEF-JUPITERS-LINE.md", "BRIEF — JUPITER'S LINE"], ["BRIEF-NOTHING-MAPS-THE-SURFACES.md", "BRIEF — NOTHING MAPS THE SURFACES"], ["BRIEF-THE-BOX-THAT-CONTAINS-SEVERAL.md", "BRIEF · THE BOX THAT CONTAINS SEVERAL"], ["BRIEF-THE-DESCRIPTION-STAYS-WHERE-THE-TRUTH-WAS.md", "BRIEF · THE DESCRIPTION STAYS WHERE THE TRUTH WAS"], ["BRIEF-THE-DIRECT-PUSH-QUESTION.md", "BRIEF — THE DIRECT-PUSH QUESTION"], ["BRIEF-THE-FIGURE-REMEMBERS.md", "BRIEF — THE FIGURE REMEMBERS"], ["BRIEF-THE-FLAGSHIP-AUDIT.md", "BRIEF — THE FLAGSHIP AUDIT"], ["BRIEF-THE-FLEET-MADE-LEGIBLE.md", "BRIEF: THE FLEET, MADE LEGIBLE"], ["BRIEF-THE-LIBRARY-HAS-NO-INSTRUMENT.md", "BRIEF — THE LIBRARY HAS NO INSTRUMENT"], ["BRIEF-THE-NIGHT-THE-FLEET-BECAME-LEGIBLE.md", "BRIEF: THE NIGHT THE FLEET BECAME LEGIBLE"], ["BRIEF-THE-PROMPT-NOBODY-CACHES.md", "BRIEF — THE PROMPT NOBODY CACHES"], ["BRIEF-THE-SIGNET.md", "BRIEF — THE SIGNET"], ["BRIEF-THE-UNVERSIONED-STORE.md", "BRIEF: THE UNVERSIONED STORE"], ["BRIEF-THE-WALL-AND-THE-PROMPT.md", "BRIEF · THE WALL AND THE PROMPT"], ["BRIEF-WHAT-A-SOURCE-MUST-BE.md", "BRIEF · WHAT A SOURCE MUST BE"], ["BRIEF-WHAT-AN-ANSWER-COSTS.md", "WHAT AN ANSWER COSTS"], ["BRIEF-WHAT-AN-HOUR-COSTS.md", "BRIEF — WHAT AN HOUR COSTS"], ["BRIEF-WHERE-POSE-LIVES.md", "BRIEF: WHERE POSE LIVES"], ["BUILD-ORDER-THE-OUTWARD-PROBE.md", "BUILD ORDER: THE OUTWARD PROBE"], ["BUILD-THE-MODES.md", "BUILD — THE MODES"], ["BUILD-THE-TIMELINE.md", "BUILD · THE TIMELINE"], ["BUILD-THE-WAY-IN.md", "BUILD — THE WAY IN"], ["FINDING-THE-NARROWNESS-WAS-MADE-OF-SEA.md", "FINDING · THE NARROWNESS WAS MADE OF SEA"], ["FINDING-THE-SQUARING-OF-THE-LAKES.md", "FINDING — THE SQUARING OF THE LAKES"], ["HANDOFF-THE-PROMOTION-CHAT.md", "HANDOFF: THE PROMOTION CHAT"], ["PHASE-0-THE-GATE-READ.md", "PHASE 0 · THE GATE, READ"], ["RULING-ONE-ENGINE-SEPARATE-LANES.md", "RULING: ONE ENGINE, SEPARATE LANES, SEPARATE BUDGETS"], ["RULING-THE-BELL-RINGS-INTO-EMPTY-WEEKS.md", "THE BELL RINGS INTO EMPTY WEEKS"], ["RULING-THE-DISPATCH-TWO-NAMES.md", "RULING: THE DISPATCH, AND THE TWO NAMES"], ["SPEC-SURFACES.md", "SPEC — SURFACES.json AND THE SURFACE MANIFEST"], ["THE-CHAMBER.md", "THE CHAMBER"]]};
+var REPO = 'https://github.com/ianingram/Amenti-Technical-Briefs/blob/main/';
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+function nameOf(f){ return f.replace(/\.(html|md)$/,'').replace(/^(Amenti_|BRIEF-|AMENTI-)/,'').replace(/[_-]+/g,' ').trim(); }
+function card(f,t,isNew,md){ var href = md ? REPO + encodeURIComponent(f) : encodeURIComponent(f);
+  return '<a class="b" href="'+href+'" data-k="'+esc((t+' '+f).toLowerCase())+'">'+esc(t)+(isNew?'<span class="new">NEW</span>':'')+'<small>'+esc(f)+'</small></a>'; }
+function draw(){
+  document.getElementById('briefs').innerHTML = DATA.briefs.map(function(x){ return card(x[0],x[1],x[2]); }).join('');
+  document.getElementById('papers').innerHTML = DATA.papers.map(function(x){ return card(x[0],x[1],x[2],true); }).join('');
+  document.getElementById('count').textContent = DATA.briefs.length + ' BRIEFS · ' + DATA.papers.length + ' WORKING PAPERS';
+  filter();
+}
+function filter(){ var q=document.getElementById('q').value.toLowerCase().trim();
+  [].forEach.call(document.querySelectorAll('a.b'),function(a){ a.style.display = !q || a.getAttribute('data-k').indexOf(q)>=0 ? '' : 'none'; }); }
+document.getElementById('q').addEventListener('input',filter);
+draw();
+fetch('https://api.github.com/repos/ianingram/Amenti-Technical-Briefs/contents/').then(function(r){ return r.ok ? r.json() : []; }).then(function(list){
+  var have={}; DATA.briefs.concat(DATA.papers).forEach(function(x){ have[x[0]]=1; }); var added=0;
+  (list||[]).forEach(function(e){ var f=e.name; if(e.type!=='file'||have[f]||f==='index.html'||f==='README.md') return;
+    if(/\.html$/.test(f)){ DATA.briefs.unshift([f,nameOf(f),1]); added++; } else if(/\.md$/.test(f)){ DATA.papers.unshift([f,nameOf(f),1]); added++; } });
+  if(added){ draw(); console.log('[briefs] '+added+' new since the index was written'); }
+}).catch(function(){});
+</script></body></html>
